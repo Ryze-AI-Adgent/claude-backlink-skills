@@ -1,0 +1,66 @@
+{
+  "skill": "link-prospect-list",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which of these 40 sites should I reach out to for backlinks? Spreadsheet with DR, topic and contact attached.",
+    "Qualify this link prospect list and tell me which tactic to use for each site.",
+    "Several blogs mention our brand without linking. Draft the outreach emails.",
+    "Here is a list of best-of articles in our category. Which are worth pitching first?",
+    "Turn this link intersect list into an shortlist with email drafts for the top prospects."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of my backlinks are toxic?",
+      "similar_because": "backlinks",
+      "right_skill": "toxic-backlink-audit"
+    },
+    {
+      "prompt": "Who links to my competitors but not to me?",
+      "similar_because": "backlinks, competitors",
+      "right_skill": "backlink-gap"
+    },
+    {
+      "prompt": "Write a cold email sequence to sell our software to restaurant owners.",
+      "similar_because": "outreach emails",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Which lost backlinks should I try to win back?",
+      "similar_because": "backlinks, outreach",
+      "right_skill": "lost-backlink-review"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "got a list of 25 hospitality blogs from a freelancer, half look sketchy. who's worth emailing? csv attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "We want to get into the 'best restaurant scheduling apps' articles that ChatGPT keeps citing. Here are the pages and editors; how do we approach them?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Score these link prospects and write a short pitch for the three that fit best.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is a DR 12 directory with 1,400 outbound links pointing at us a problem?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Do we need more links than the top three results for our main keyword?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write a press release about our funding round.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

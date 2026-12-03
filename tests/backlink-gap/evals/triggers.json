@@ -1,0 +1,66 @@
+{
+  "skill": "backlink-gap",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Do I need more backlinks to outrank the top 3 pages for my main keyword? I have their referring domain counts from Ahrefs.",
+    "Who links to my competitors but not to me? Ahrefs link intersect export attached.",
+    "Compare my page's referring domains with the pages ranking above it and tell me if links are the problem.",
+    "Run a backlink gap analysis against rotaly.example and crewclock.example from this Semrush Backlink Gap CSV.",
+    "Is it content or links that keeps my features page on page two? I have referring domains for the top 5 results."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of my backlinks are toxic?",
+      "similar_because": "backlinks",
+      "right_skill": "toxic-backlink-audit"
+    },
+    {
+      "prompt": "Draft outreach emails for these 10 sites that mention our brand.",
+      "similar_because": "link building, outreach",
+      "right_skill": "link-prospect-list"
+    },
+    {
+      "prompt": "Find keywords my competitors rank for that I don't.",
+      "similar_because": "competitor gap",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "We lost links from three big sites. Can we get them back?",
+      "similar_because": "backlinks",
+      "right_skill": "lost-backlink-review"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "my product page is stuck at #7 and the guys above have way more sites linking to them i think. here's the ahrefs numbers for all of them (serp.csv). worth chasing links?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Give me a list of sites that link to two or more of my competitors, from the attached intersect file.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is our domain authority too low to compete? Here are referring domains for us and the top 4 pages.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Check whether these 50 links pointing at us look spammy.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write a guest article pitch for an HR blog.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which pages of ours return 404 but still have backlinks?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

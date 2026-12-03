@@ -1,0 +1,66 @@
+{
+  "skill": "lost-backlink-review",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "We lost a bunch of backlinks last month. Which ones are worth trying to recover? Ahrefs lost links export attached.",
+    "Which of my pages return 404 but still have backlinks, and where should I redirect them?",
+    "A big site removed our link. How do I ask for it back and is it worth it?",
+    "Review this lost backlinks report and tell me which losses are real and which are crawl errors.",
+    "After our blog URL change we lost links. Find the broken pages and the redirects we need."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of my backlinks are toxic and should be disavowed?",
+      "similar_because": "backlinks",
+      "right_skill": "toxic-backlink-audit"
+    },
+    {
+      "prompt": "Who links to my competitors but not to me?",
+      "similar_because": "backlinks",
+      "right_skill": "backlink-gap"
+    },
+    {
+      "prompt": "Fix the redirect chain on our checkout page, it loops.",
+      "similar_because": "redirects",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Qualify this list of 20 blogs for outreach.",
+      "similar_because": "outreach",
+      "right_skill": "link-prospect-list"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "ahrefs shows we lost 60 refdomains since september, panic? lost.csv attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Some old template URLs of ours 404 now and people still link to them. Help me map them to the new pages.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Our link from a DR 60 news site disappeared. What happened and what do I do?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Should I disavow the casino sites linking to us?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Find 10 new sites that would link to our tip pooling guide.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Set up 301 redirects in our nginx config for the new domain.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

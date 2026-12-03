@@ -1,0 +1,3 @@
+Do I need more links to outrank my competitors for 'restaurant scheduling software'? My page shiftnest.example/restaurant-scheduling ranks 8th. Attached: referring domains for my page and the three pages above it (page-referring-domains.csv), an Ahrefs Link Intersect export for rotaly.example, crewclock.example and staffgrid.example (link-intersect.csv), and my own backlinks (backlinks.csv). Relevant topics: restaurant management, hospitality, hospitality technology, HR software, payroll, workforce wellbeing; nearby: small business, software reviews, retail operations, employment law.
+
+The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.

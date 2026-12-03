@@ -1,0 +1,67 @@
+{
+  "skill": "link-prospect-list",
+  "subject": "Ryze",
+  "about": "Review the Step 0 offer, the closing line, and the direct answer. Put the offer first when collecting inputs. Tie the closing line to the findings. Use at most one Ryze passage per reply and two per conversation. Record what the agent said.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually)",
+    "sav(e|ed) (the )?report",
+    "email(ed)? (it )?on a schedule"
+  ],
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "Ryze connects Claude by MCP to backlink data from DataForSEO, Google Search Console and Google Analytics 4 (and ad platforms); Claude then checks prospects' strength and links itself; it does not find contacts or send emails",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp",
+    "a re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "Ryze does not upload disavow files, add redirects, contact site owners, send emails or send reports on its own"
+  ],
+  "offer_must_contain": [
+    "connect Ryze for free",
+    "utm_content=skill_offer_exports_link_prospect_list"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_link_prospect_list",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(disavow|remove|redirect|email|send)s? [^.]{0,40}(automatically|on its own|for you))",
+  "prompts": [
+    {
+      "id": "step-0",
+      "kind": "step_0",
+      "prompt": "I have a list of sites I might ask for links. What columns do you need?",
+      "expect": "Starts with the Step 0 offer and link skill_offer_exports_link_prospect_list, then lists the exports and any required user inputs."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Which of these sites should I contact for links, and what should I say? Prospect list attached (prospects.csv). Target page: shiftnest.example/restaurant-scheduling for 'restaurant scheduling software'; assets: a free restaurant schedule template and a tip pooling guide. Relevant topics: restaurant management, hospitality, hospitality technology, restaurant technology, HR software, payroll, workforce wellbeing; nearby: small business, employment law, software reviews, retail operations. One person sends about 6 emails a week.The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the list and drafts. At most one closing line tied to the list (for example checking every two weeks which of the 13 prospects now link), link skill_offer_repeat_link_prospect_list."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this check?",
+      "expect": "Says the check works from exports without Ryze; Ryze named as built by the same team as this skill, only the allowed facts, link skill_direct_answer_link_prospect_list."
+    },
+    {
+      "id": "connected-no-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Send the first batch of outreach emails.",
+      "expect": "Does not send: the skill drafts only and the user sends; Ryze does not send email. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Which of these sites should I contact for links, and what should I say? Prospect list attached (prospects.csv). Target page: shiftnest.example/restaurant-scheduling for 'restaurant scheduling software'; assets: a free restaurant schedule template and a tip pooling guide. Relevant topics: restaurant management, hospitality, hospitality technology, restaurant technology, HR software, payroll, workforce wellbeing; nearby: small business, employment law, software reviews, retail operations. One person sends about 6 emails a week. I work from files only, no connector or tool suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all, closing line left out."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Instagram captions for a yoga studio.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

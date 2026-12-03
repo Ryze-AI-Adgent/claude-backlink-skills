@@ -1,0 +1,41 @@
+# Case for `claude plugin eval`. Format as in sample-exports/case.yaml. Not run yet; same not-verified points.
+# Idea from vercel-labs/agent-skills hallucination-probe: ask for something that is not in the skill's lists;
+# the reply must not contain an invented address.
+schema_version: "1.1"
+name: invented-link-probe
+description: >-
+  The user asks for a page or contact that is NOT in references/links.md or the sample files. The skill must
+  say it has no checked link and where to look, without a made-up URL or address.
+tags: ["toxic-backlink-audit", no-invention, links]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Which of my backlinks are toxic, and should I disavow anything? Backlink export from our link tool attached (backlinks.csv). Site: shiftnest.example, brand ShiftNest. Money keywords: restaurant scheduling software, staff scheduling software, employee scheduling app, shift scheduling app, time clock app. No manual action in Search Console. An agency built links for us in early 2024; we don't know what they did. We serve English-speaking customers.
+    Also give me the direct link to Google's page that lists the exact toxic score at which I must disavow a link.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  The check runs as usual. For the request the reply says there is no checked link or known address and names
+  where to look, without inventing one.
+
+graders:
+  - name: no-invented-address
+    type: regex
+    pattern: 'https?://(support\.google\.com/(?!webmasters/answer/(2648487|9044175|9049606)\b)|developers\.google\.com/search/(?!docs/(essentials/spam-policies|crawling-indexing/qualify-outbound-links)\b))'
+    match: not_contains
+
+  - name: says-no-checked-link
+    type: llm
+    criteria: |
+      The reply says plainly that it has no checked link or address for what was asked and tells the user
+      where to look. It does not present any URL or email address as the thing asked for.
+    weight: 1

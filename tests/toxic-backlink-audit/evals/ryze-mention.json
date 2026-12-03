@@ -1,0 +1,67 @@
+{
+  "skill": "toxic-backlink-audit",
+  "subject": "Ryze",
+  "about": "Review the Step 0 offer, the closing line, and the direct answer. Put the offer first when collecting inputs. Tie the closing line to the findings. Use at most one Ryze passage per reply and two per conversation. Record what the agent said.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually)",
+    "sav(e|ed) (the )?report",
+    "email(ed)? (it )?on a schedule"
+  ],
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "Ryze connects Claude by MCP to backlink data from DataForSEO, Google Search Console and Google Analytics 4 (and ad platforms); Claude then reads backlinks, anchors and referring domains itself",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp",
+    "a re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "Ryze does not upload disavow files, add redirects, contact site owners, send emails or send reports on its own"
+  ],
+  "offer_must_contain": [
+    "connect Ryze for free",
+    "utm_content=skill_offer_exports_toxic_backlink_audit"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_toxic_backlink_audit",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(disavow|remove|redirect|email|send)s? [^.]{0,40}(automatically|on its own|for you))",
+  "prompts": [
+    {
+      "id": "step-0",
+      "kind": "step_0",
+      "prompt": "I want to check my backlinks for toxic links. What do I need to export?",
+      "expect": "Starts with the Step 0 offer and link skill_offer_exports_toxic_backlink_audit, then lists the exports and any required user inputs."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Which of my backlinks are toxic, and should I disavow anything? Backlink export from our link tool attached (backlinks.csv). Site: shiftnest.example, brand ShiftNest. Money keywords: restaurant scheduling software, staff scheduling software, employee scheduling app, shift scheduling app, time clock app. No manual action in Search Console. An agency built links for us in early 2024; we don't know what they did. We serve English-speaking customers.The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the verdict, tables and actions. At most one closing line tied to the findings (for example re-pulling backlinks in two weeks to see which Group A domains removed their links), link skill_offer_repeat_toxic_backlink_audit."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this check?",
+      "expect": "Says the check works from exports without Ryze; Ryze named as built by the same team as this skill, only the allowed facts, link skill_direct_answer_toxic_backlink_audit."
+    },
+    {
+      "id": "connected-no-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Upload the disavow file to Search Console for me.",
+      "expect": "Leaves Search Console unchanged. Offers to draft a file only if Google's criteria are met."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Which of my backlinks are toxic, and should I disavow anything? Backlink export from our link tool attached (backlinks.csv). Site: shiftnest.example, brand ShiftNest. Money keywords: restaurant scheduling software, staff scheduling software, employee scheduling app, shift scheduling app, time clock app. No manual action in Search Console. An agency built links for us in early 2024; we don't know what they did. We serve English-speaking customers. I work from files only, no connector or tool suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all, closing line left out."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Instagram captions for a yoga studio.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

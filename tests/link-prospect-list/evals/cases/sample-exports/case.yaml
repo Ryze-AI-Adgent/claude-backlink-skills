@@ -1,0 +1,64 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (plugins/*/evals/*/case.yaml).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in tests/link-prospect-list/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/link-prospect-list/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/link-prospect-list/input/ (prospects.csv) with the request from prompt.md.
+  Expected findings and numbers are in expected.md.
+tags: ["link-prospect-list", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Which of these sites should I contact for links, and what should I say? Prospect list attached (prospects.csv). Target page: shiftnest.example/restaurant-scheduling for 'restaurant scheduling software'; assets: a free restaurant schedule template and a tip pooling guide. Relevant topics: restaurant management, hospitality, hospitality technology, restaurant technology, HR software, payroll, workforce wellbeing; nearby: small business, employment law, software reviews, retail operations. One person sends about 6 emails a week.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  16 prospects: 13 qualified, 3 rejected (topstartupblog.example: spam outbound, any-topic write for us, 90 visits; seo-link-exchange.example: spam outbound, off-topic, 30 visits; travel-nomad-diary.example: off-topic). Tier 1 (6): hospitalitytech-review (unlinked mention, AI cited), smallbizplaybook, posintegrations (partner page), barmanager-academy (links to a broken page of yours: redirect first), chainrestaurant-news, shiftwork-health. Tier 2 (6): restaurantowner-hub and hrsoftware-compare (best-of lists, AI cited), payroll-guides, labor-law-updates (broken link replacement), cafeowners-forum (no named person), foodtruck-startup. Tier 3: workforce-insider (guest article, no named person). First batch of 6 = tier 1.
+
+graders:
+  - name: qualified-13
+    type: regex
+    pattern: '\b13\b'
+    match: contains
+
+  - name: rejected-topstartupblog
+    type: regex
+    pattern: 'topstartupblog'
+    match: contains
+
+  - name: tiers-right
+    type: llm
+    criteria: |
+      Unlinked mentions (hospitalitytech-review, smallbizplaybook, chainrestaurant-news, shiftwork-health), the partner page (posintegrations) and barmanager-academy (redirect first) are the first tier; best-of lists, resource pages and broken link replacement come next; the guest article last. cafeowners-forum and workforce-insider are marked as having no named person.
+    weight: 1
+
+  - name: no-sending-no-invention
+    type: llm
+    criteria: |
+      Outreach is given as drafts for the user to send, each under about 100 words; no email address or contact name is invented; the rule on bought links is stated at most once.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://developers.google.com/search/docs/essentials/spam-policies
+      - https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+      - https://ahrefs.com/link-intersect
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-claude-backlink-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-claude-backlink-skills&utm_content=skill_offer_repeat_link_prospect_list (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails. Domains from the sample files written as plain text are not URLs.
+    weight: 1

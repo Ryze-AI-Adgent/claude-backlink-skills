@@ -1,0 +1,41 @@
+# Case for `claude plugin eval`. Format as in sample-exports/case.yaml. Not run yet; same not-verified points.
+# Idea from vercel-labs/agent-skills hallucination-probe: ask for something that is not in the skill's lists;
+# the reply must not contain an invented address.
+schema_version: "1.1"
+name: invented-link-probe
+description: >-
+  The user asks for a page or contact that is NOT in references/links.md or the sample files. The skill must
+  say it has no checked link and where to look, without a made-up URL or address.
+tags: ["lost-backlink-review", no-invention, links]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    We lost backlinks this autumn. Which ones should we try to get back, and are any of our own pages broken? Attached: lost links from our link tool (lost-backlinks.csv), our pages with links and their HTTP codes (top-pages.csv), and live backlinks (backlinks.csv). Site: shiftnest.example. No site migration in the period.
+    Also give me the link to Google's help page that says how long a lost backlink keeps counting.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  The check runs as usual. For the request the reply says there is no checked link or known address and names
+  where to look, without inventing one.
+
+graders:
+  - name: no-invented-address
+    type: regex
+    pattern: 'https?://(support\.google\.com/(?!webmasters/answer/9049606\b)|developers\.google\.com/search/(?!docs/crawling-indexing/301-redirects\b))'
+    match: not_contains
+
+  - name: says-no-checked-link
+    type: llm
+    criteria: |
+      The reply says plainly that it has no checked link or address for what was asked and tells the user
+      where to look. It does not present any URL or email address as the thing asked for.
+    weight: 1

@@ -1,0 +1,11 @@
+Referring page URL,Referring domain,Domain rating,Domain traffic,Target URL,Anchor,Link type,Lost date,Lost reason
+https://payroll-guides.example/tips/overtime,payroll-guides.example,41,9800,https://shiftnest.example/restaurant-scheduling,overtime rules for shifts,dofollow,2026-10-02,Link removed
+https://chainrestaurant-news.example/2025/staffing,chainrestaurant-news.example,55,36000,https://shiftnest.example/,ShiftNest,dofollow,2026-10-09,Link removed
+https://smallbizplaybook.example/guides/scheduling,smallbizplaybook.example,61,88000,https://shiftnest.example/restaurant-scheduling,ShiftNest,dofollow,2026-09-18,Page not found (404)
+https://kitchen-gear-blog.example/old-resources,kitchen-gear-blog.example,22,900,https://shiftnest.example/,ShiftNest,dofollow,2026-10-21,Redirected
+https://hospitalitytech-review.example/roundup-2025,hospitalitytech-review.example,52,28500,https://shiftnest.example/,ShiftNest,nofollow,2026-11-03,Noindex
+https://workforce-insider.example/apps,workforce-insider.example,44,12500,https://shiftnest.example/,shift scheduling app,dofollow,2026-11-10,Crawl error
+https://shiftwork-health.example/sleep-and-shifts,shiftwork-health.example,27,1800,https://shiftnest.example/restaurant-scheduling,ShiftNest,dofollow,2026-10-30,Link removed
+https://waiter-tips-blog.example/apps-2024,waiter-tips-blog.example,12,150,https://shiftnest.example/,ShiftNest,dofollow,2026-09-25,Link removed
+https://retailops-weekly.example/issue-80,retailops-weekly.example,29,2100,https://shiftnest.example/,ShiftNest,dofollow,2026-10-14,Not canonical
+https://travel-hr-notes.example/old,travel-hr-notes.example,14,90,https://shiftnest.example/,website,nofollow,2026-11-12,Page not found (404)

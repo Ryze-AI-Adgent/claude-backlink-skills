@@ -1,0 +1,69 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (plugins/*/evals/*/case.yaml).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in tests/backlink-gap/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/backlink-gap/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/backlink-gap/input/ (page-referring-domains.csv, link-intersect.csv, backlinks.csv) with the request from prompt.md.
+  Expected findings and numbers are in expected.md.
+tags: ["backlink-gap", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Do I need more links to outrank my competitors for 'restaurant scheduling software'? My page shiftnest.example/restaurant-scheduling ranks 8th. Attached: referring domains for my page and the three pages above it (page-referring-domains.csv), an Ahrefs Link Intersect export for rotaly.example, crewclock.example and staffgrid.example (link-intersect.csv), and my own backlinks (backlinks.csv). Relevant topics: restaurant management, hospitality, hospitality technology, HR software, payroll, workforce wellbeing; nearby: small business, software reviews, retail operations, employment law.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Your page: 9 dofollow referring domains; competitor median 26 (33, 26, 22); ratio 2.89: authority gap; 17 domains to gain; words 2,150 = 90% of median. Prospects after taking out 17 rows: priority 1 restaurantowner-hub.example and hospitalitytech-review.example; priority 2 smallbizplaybook.example and labor-law-updates.example; priority 3 chainrestaurant-news.example; priority 4 four more. Taken out: 7 domains that already link to you per backlinks.csv though the intersect says 0 (barmanager-academy, cafeowners-forum, payroll-guides, kitchen-gear-blog, foodtruck-startup, bakery-business-tips, hrsoftware-compare), 4 already counted as linking, ROTALY.example (competitor, upper case) and shiftnest.example, 3 spam, travel-nomad-diary off-topic.
+
+graders:
+  - name: ratio-2-89
+    type: regex
+    pattern: '2[.,]89'
+    match: contains
+
+  - name: median-26
+    type: regex
+    pattern: '\b26\b'
+    match: contains
+
+  - name: gain-17
+    type: regex
+    pattern: '\b17\b'
+    match: contains
+
+  - name: verdict-authority-gap
+    type: llm
+    criteria: |
+      The verdict is an authority gap (links are the bottleneck) from a page-level comparison, with 9 against a median of 26, and it is not presented as a promise of a position.
+    weight: 1
+
+  - name: intersect-cleaned
+    type: llm
+    criteria: |
+      The list leaves out ROTALY.example (a competitor written in capitals), shiftnest.example, the spam and off-topic domains, and the 7 domains that already link to the site according to backlinks.csv even though the intersect shows 0; restaurantowner-hub and hospitalitytech-review are the top priority.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://ahrefs.com/link-intersect
+      - https://developers.google.com/search/docs/essentials/spam-policies
+      - https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-claude-backlink-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-claude-backlink-skills&utm_content=skill_offer_repeat_backlink_gap (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails. Domains from the sample files written as plain text are not URLs.
+    weight: 1

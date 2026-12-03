@@ -1,0 +1,66 @@
+{
+  "skill": "toxic-backlink-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which of my backlinks are toxic? I have an Ahrefs backlinks export for our site with about 900 links.",
+    "Should I disavow these spammy casino links pointing to my site? A dozen appeared last month.",
+    "Our link profile has a lot of exact-match anchors from an old agency campaign. Is that a risk and what do I do?",
+    "Audit the backlink profile in this Semrush export: anchor text mix, dofollow ratio and toxic links.",
+    "Build me a disavow file from my backlinks CSV, but only for links that really need it."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Find sites that link to my three competitors but not to me.",
+      "similar_because": "backlinks, competitors",
+      "right_skill": "backlink-gap"
+    },
+    {
+      "prompt": "We lost 40 backlinks last month. Which ones should we try to get back?",
+      "similar_because": "backlinks, link changes",
+      "right_skill": "lost-backlink-review"
+    },
+    {
+      "prompt": "Which of these 30 blogs should I email for a guest post?",
+      "similar_because": "link building, sites to contact",
+      "right_skill": "link-prospect-list"
+    },
+    {
+      "prompt": "Fix the internal links on my blog so every post links to the pillar page.",
+      "similar_because": "links, SEO",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "an old seo agency bought links for us in 2023, tons of 'best payroll app' anchors on junk blogs. do we need to clean that up? export attached (links.csv)",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Got hit by a wave of Russian pharma links pointing at our homepage. Is that hurting us, and does it need a disavow?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is my backlink profile natural? Here's a referring domains CSV from Moz.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Who links to rotaly.example that doesn't link to us?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write an outreach email asking a blogger to add our template to their resources page.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Why did our rankings drop after the March core update?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

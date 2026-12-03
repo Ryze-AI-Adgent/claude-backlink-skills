@@ -1,0 +1,49 @@
+{
+  "id": "L15",
+  "title": "Lost backlink review",
+  "prompt": "Which lost links need action first?",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Export lost backlinks from one index",
+    "Save target URLs and HTTP status",
+    "Attach the export and run the review"
+  ],
+  "right_steps": [
+    "Request available lost links through Ryze",
+    "Add page status and ask for review"
+  ],
+  "left_note": "Fictional ShiftNest sample and linked-page status.",
+  "right_note": "Illustrative after setup. Supply page status or missing fields.",
+  "right_kind": "documented",
+  "result_title": "Lost links and broken targets",
+  "rows": [
+    [
+      "Lost links in sample",
+      "10"
+    ],
+    [
+      "High priority",
+      "3"
+    ],
+    [
+      "Broken or misdirected pages",
+      "3"
+    ]
+  ],
+  "evidence": "README.md; examples/real-run-lost.md; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "lost-backlinks.csv",
+    "top-pages.csv"
+  ],
+  "left_origin": "Backlink and page exports",
+  "left_target": "Attach lost links and URLs",
+  "left_button": "Review lost backlinks",
+  "right_actor": "Ryze AI · Backlink data",
+  "right_state": "Connected in example",
+  "right_button": "Request lost links",
+  "right_progress": "Reading the available backlink index",
+  "right_done": "Combine with supplied page status"
+}

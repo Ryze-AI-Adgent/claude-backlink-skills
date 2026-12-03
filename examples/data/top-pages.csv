@@ -1,0 +1,9 @@
+URL,HTTP code,Redirect URL,Referring domains,Dofollow referring domains,Organic clicks last 28 days
+https://shiftnest.example/,200,,18,15,3900
+https://shiftnest.example/restaurant-scheduling,200,,9,9,410
+https://shiftnest.example/templates/restaurant-schedule-template,404,,7,6,0
+https://shiftnest.example/blog/tip-pooling-guide,404,,5,4,0
+https://shiftnest.example/features/time-clock,301,https://shiftnest.example/,2,2,0
+https://shiftnest.example/templates/restaurant-schedule,200,,0,0,260
+https://shiftnest.example/blog/tip-pooling,200,,0,0,180
+https://shiftnest.example/time-clock,200,,0,0,140

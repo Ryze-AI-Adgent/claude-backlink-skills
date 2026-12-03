@@ -1,0 +1,3 @@
+Which of these sites should I contact for links, and what should I say? Prospect list attached (prospects.csv). Target page: shiftnest.example/restaurant-scheduling for 'restaurant scheduling software'; assets: a free restaurant schedule template and a tip pooling guide. Relevant topics: restaurant management, hospitality, hospitality technology, restaurant technology, HR software, payroll, workforce wellbeing; nearby: small business, employment law, software reviews, retail operations. One person sends about 6 emails a week.
+
+The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.

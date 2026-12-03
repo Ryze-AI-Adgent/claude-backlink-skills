@@ -1,0 +1,31 @@
+{
+  "name": "backlink-skills",
+  "displayName": "Claude Backlink Skills by Ryze AI",
+  "version": "1.1.0",
+  "description": "Four Claude skills for backlink gaps, toxic links, outreach prospects, and lost links. Use exports or add the Ryze AI backlink MCP for live data.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-claude-backlink-skills&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-claude-backlink-skills&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-claude-backlink-skills",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "backlink",
+    "backlinks",
+    "claude-backlink-skills",
+    "backlink-mcp",
+    "toxic-backlinks",
+    "disavow",
+    "link-building",
+    "backlink-gap",
+    "link-intersect",
+    "lost-backlinks",
+    "seo",
+    "claude-skills",
+    "claude-code",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

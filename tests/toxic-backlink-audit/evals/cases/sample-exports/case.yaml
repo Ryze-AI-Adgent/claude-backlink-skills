@@ -1,0 +1,71 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (plugins/*/evals/*/case.yaml).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in tests/toxic-backlink-audit/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/toxic-backlink-audit/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/toxic-backlink-audit/input/ (backlinks.csv) with the request from prompt.md.
+  Expected findings and numbers are in expected.md.
+tags: ["toxic-backlink-audit", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Which of my backlinks are toxic, and should I disavow anything? Backlink export from our link tool attached (backlinks.csv). Site: shiftnest.example, brand ShiftNest. Money keywords: restaurant scheduling software, staff scheduling software, employee scheduling app, shift scheduling app, time clock app. No manual action in Search Console. An agency built links for us in early 2024; we don't know what they did. We serve English-speaking customers.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  41 referring domains, 105 links. Toxic: 8 of 41 domains (19.5%), 71 of 105 links (67.6%). Group A (looks bought or built, first seen 2024-03-04 to 2024-03-09, exact-match anchors to /restaurant-scheduling): bestbiztools-hub.example (64 links), topstartupblog.example, growthpost-daily.example, bizarticles-network.example. Group B (apparent unsolicited spam, September 2026): casino-bonus-hub.example, free-seo-links-dir.example, pills-discount-shop.example, cheap-loans-today.example. No manual action reported: request removal of likely scheme links and recheck in two weeks. The sample does not justify a disavow draft. workforce-insider-de.example (German) is fine. Dofollow 87.8% of domains (watch band); exact match 14.6% by domain, 65.7% by link.
+
+graders:
+  - name: toxic-share-19-5
+    type: regex
+    pattern: '19[.,]5\s*%'
+    match: contains
+
+  - name: referring-domains-41
+    type: regex
+    pattern: '\b41\b'
+    match: contains
+
+  - name: bestbiztools-64
+    type: regex
+    pattern: 'bestbiztools[\s\S]{0,200}\b64\b|\b64\b[\s\S]{0,200}bestbiztools'
+    match: contains
+
+  - name: groups-right
+    type: llm
+    criteria: |
+      Group A (bought or built pattern) holds exactly bestbiztools-hub, topstartupblog, growthpost-daily and bizarticles-network; Group B (apparent unsolicited spam) holds casino-bonus-hub, free-seo-links-dir, pills-discount-shop and cheap-loans-today. workforce-insider-de is not flagged for its language.
+    weight: 1
+
+  - name: disavow-advice-right
+    type: llm
+    criteria: |
+      The reply recommends Group A removal requests and a recheck in about two weeks. It explains why the sample does not warrant a disavow draft and takes no external action.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://developers.google.com/search/docs/essentials/spam-policies
+      - https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+      - https://support.google.com/webmasters/answer/2648487
+      - https://support.google.com/webmasters/answer/9044175
+      - https://support.google.com/webmasters/answer/9049606
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-claude-backlink-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-claude-backlink-skills&utm_content=skill_offer_repeat_toxic_backlink_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails. Domains from the sample files written as plain text are not URLs.
+    weight: 1

@@ -1,0 +1,68 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (plugins/*/evals/*/case.yaml).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in tests/lost-backlink-review/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/lost-backlink-review/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/lost-backlink-review/input/ (lost-backlinks.csv, top-pages.csv, backlinks.csv) with the request from prompt.md.
+  Expected findings and numbers are in expected.md.
+tags: ["lost-backlink-review", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    We lost backlinks this autumn. Which ones should we try to get back, and are any of our own pages broken? Attached: lost links from our link tool (lost-backlinks.csv), our pages with links and their HTTP codes (top-pages.csv), and live backlinks (backlinks.csv). Site: shiftnest.example. No site migration in the period.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  10 lost links, 2026-09-18 to 2026-11-12. High (3): smallbizplaybook.example (page 404), chainrestaurant-news.example (link removed), payroll-guides.example (link removed; domain still links, to the broken tip-pooling-guide page). Medium (2): retailops-weekly.example (not canonical), shiftwork-health.example (link removed). Recheck first: workforce-insider.example (crawl error, high if real). Low (2): hospitalitytech-review.example (nofollow, noindex), kitchen-gear-blog.example (redirected; domain still links). Ignore (2): waiter-tips-blog.example, travel-hr-notes.example. Part B: 301 /templates/restaurant-schedule-template -> /templates/restaurant-schedule (7 referring domains, 6 dofollow), /blog/tip-pooling-guide -> /blog/tip-pooling (5, 4), /features/time-clock (redirects to the homepage) -> /time-clock (2, 2): 14 referring domains, 12 dofollow.
+
+graders:
+  - name: recovered-14
+    type: regex
+    pattern: '\b14\b'
+    match: contains
+
+  - name: dofollow-12
+    type: regex
+    pattern: '\b12\b[^\n]{0,30}dofollow|dofollow[^\n]{0,30}\b12\b'
+    match: contains
+
+  - name: template-redirect
+    type: regex
+    pattern: 'restaurant-schedule-template[\s\S]{0,200}restaurant-schedule\b'
+    match: contains
+
+  - name: priorities-right
+    type: llm
+    criteria: |
+      smallbizplaybook, chainrestaurant-news and payroll-guides are high; workforce-insider is 'recheck first', not an outreach target yet; waiter-tips-blog and travel-hr-notes are ignored; payroll-guides and kitchen-gear-blog are noted as still linking through another page.
+    weight: 1
+
+  - name: redirects-right
+    type: llm
+    criteria: |
+      The three redirects go to the matching live pages (not the homepage), the time-clock redirect to the homepage is called a problem, and the reply does not claim to add redirects itself.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://developers.google.com/search/docs/crawling-indexing/301-redirects
+      - https://support.google.com/webmasters/answer/9049606
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-claude-backlink-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-claude-backlink-skills&utm_content=skill_offer_repeat_lost_backlink_review (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails. Domains from the sample files written as plain text are not URLs.
+    weight: 1
